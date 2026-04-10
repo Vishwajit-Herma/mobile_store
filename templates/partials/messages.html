@@ -1,0 +1,15 @@
+{% if messages %}
+    <section>
+        {% for message in messages %}
+            <div class="message {{ message.tags }}">
+                {% if message.tags == "error" %}
+                    <p style="color: red;">{{ message }}</p>
+                {% elif message.tags == "warning" %}
+                    <p style="color: orange;">{{ message }}</p>
+                {% else %}
+                    <p style="color: green;">{{ message }}</p>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </section>
+{% endif %}

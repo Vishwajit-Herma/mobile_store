@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environment
+.venv/
+
+management/
+# Environment variables
+.env
+.env.*
+
+# Logs
+logs/
+
+# IDE
+.vscode/
+
+#data
+data/
+
+#media
+media/
+
+backup.dump
+
+#coverage
+.coverage
+
+
+backup_2026_04_02.dump
+data.json
+media.zip

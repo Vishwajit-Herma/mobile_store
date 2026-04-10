@@ -1,0 +1,63 @@
+<h2>Your Cart</h2>
+<a href="{% url 'catalog:mobile_list' %}">Continue Shopping</a>
+{% include "partials/messages.html" %}
+
+    {% if cart.items.all %}
+<table border="1" cellpadding="10">
+  <tr>
+    <th>Mobile</th>
+    <th>Price</th>
+    <th>Quantity</th>
+    <th>Subtotal</th>
+    <th>Actions</th>
+  </tr>
+
+  {% for item in cart.items.all %}
+        {%if item.id %}
+
+  <tr>
+    <td>{{ item.mobile.name }}</td>
+    <td>₹{{ item.mobile.price }}</td>
+    <td>{{ item.quantity }}</td>
+    <td>₹{{ item.subtotal }}</td>
+    <td>
+      <form method="post" action="{% url 'cart:increase' item.id %}">
+        {% csrf_token %}
+        <button type="submit">+</button>
+      </form>
+      <form method="post" action="{% url 'cart:decrease' item.id %}">
+        {% csrf_token %}
+        <button type="submit">-</button>
+      </form>
+      <form method="post" action="{% url 'cart:remove' item.id %}">
+        {% csrf_token %}
+        <button type="submit">Remove</button>
+      </form>
+
+    </td>
+  </tr>
+              {% endif %}
+
+  {% endfor %}
+</table>
+
+<p><strong>Total Items:</strong> {{ cart.total_items }}</p>
+<p><strong>Total Price:</strong> ₹{{ cart.total_price }}</p>
+
+{% else %}
+<p>Your cart is empty.</p>
+{% endif %}
+
+<form method="POST" action="{% url 'orders:place_order' %}">
+  {% csrf_token %}
+
+  <label>Select Payment Method:</label>
+  <select name="payment_method" required>
+    <option value="COD">Cash on Delivery</option>
+    <option value="CARD">Card</option>
+    <option value="NET">Internet Banking</option>
+    <option value="ONLINE">Online Payment</option>
+  </select>
+
+  <button type="submit">Place Order</button>
+</form>

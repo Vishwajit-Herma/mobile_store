@@ -1,0 +1,30 @@
+<h2>My Orders</h2>
+{% include 'partials/messages.html' %}
+
+<a href="{% url 'orders:return_order_history' %}">View Return Orders</a> | 
+<a href="{% url 'catalog:mobile_list' %}">Back to Home</a>
+
+<div style="display:flex; flex-wrap:wrap; gap:10px;">
+{% for order in orders %}
+  <div style="width:250px; border:1px solid #ccc; padding:10px; margin-bottom:10px;">
+    <h3>Order No: #{{ order.id }}</h3>
+    <p>Status: {{ order.status }}</p>
+    <p>Payment: {{ order.get_payment_method_display }}</p>
+    <p>Payment Status: {{ order.get_payment_status_display }}</p>
+    <p>Total: ₹{{ order.total_amount }}</p>
+
+    <ul>
+      {% for item in order.items.all %}
+        <li>
+          <a href="{% url 'catalog:mobile_detail' item.mobile.slug %}">{{ item.mobile.name }} × {{ item.quantity }}</a>
+        </li>
+      {% endfor %}
+    </ul>
+
+    <a href="{% url 'orders:order_detail' order.id %}">View Details</a>
+  </div>
+{% empty %}
+  <p>No orders yet.</p>
+{% endfor %}
+
+</div>

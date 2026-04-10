@@ -1,0 +1,26 @@
+<h2>Order #{{ order.id }}</h2>
+
+<p>Status: {{ order.status }}</p>
+<p>Total: ₹{{ order.total_amount }}</p>
+
+<table border="1">
+  <tr>
+    <th>Mobile</th>
+    <th>Quantity</th>
+    <th>Price</th>
+  </tr>
+
+  {% for item in order.items.all %}
+  <tr>
+    <td><a href="{% url 'catalog:mobile_detail' item.mobile.id %}">{{ item.mobile.name }}</a></td>
+    <td>{{ item.quantity }}</td>
+    <td>₹{{ item.get_total }}</td>
+  </tr>
+  {% endfor %}
+{% if order.status == "DELIVERED" and not order.return_request %}
+  <a href="{% url 'orders:request_return' order.id %}">
+    Request Return
+  </a>
+{% endif %}</table>
+<a href="{% url 'orders:order_history' %}">Back to Order History</a> | 
+<a href="{% url 'catalog:mobile_list' %}">Back to Home</a>

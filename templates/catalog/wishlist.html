@@ -1,0 +1,32 @@
+{% load static %}
+{% include "partials/messages.html" %}
+
+<h2>My Wishlist</h2>
+<a href="{% url 'catalog:mobile_list' %}">Back to Home</a>
+
+<div style="display:flex; flex-wrap:wrap; gap:10px;">
+{% for item in wishlist_items %}
+    <div style="width:200px ;border: 1px solid #ddd; display: inline-block; padding: 10px; margin: 10px; margin-top: 10px;">
+    <div style="text-align: center;">
+     {% if item.mobile.primary_image %}
+      <img src="{{ item.mobile.primary_image.image.url }}" default:"" width="150" />
+      {%else%}
+      <img src="{% static 'images/No_Image_Available.jpg' %}" width="150" height="200"/>
+      {% endif %}
+    </div>
+      <h3 style="height: 50px; overflow: hidden;"> {{ item.mobile.name }}</h3>
+    <p>Brand: {{ item.mobile.brand.name }}</p>
+    <p>Price: ₹{{ item.mobile.price }}</p>
+
+    <a href="{% url 'catalog:mobile_detail' item.mobile.slug %}">
+      View
+    </a>
+    |
+    <a href="{% url 'catalog:remove_from_wishlist' item.mobile.id %}">
+      Remove
+    </a>
+  </div>
+{% empty %}
+  <p>Your wishlist is empty.</p>
+{% endfor %}
+</div>

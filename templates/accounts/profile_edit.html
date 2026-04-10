@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Profile{% endblock %}
+
+{% block content %}
+
+
+<h2>Complete Your Profile</h2>
+
+<form method="post" novalidate>
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+        <div style="color:red;">
+            {{ form.non_field_errors }}
+        </div>
+    {% endif %}
+
+    {% for field in form %}
+        <div>
+            <label>{{ field.label }}</label><br>
+            {{ field }}
+
+            {% if field.errors %}
+                <div style="color:red;">
+                    {% for error in field.errors %}
+                        <div>{{ error }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+        <br>
+    {% endfor %}
+
+    <button type="submit">Save</button>
+</form>
+<a href="{% url 'profile_detail' %}">Back to Profile</a>
+
+{% endblock %}

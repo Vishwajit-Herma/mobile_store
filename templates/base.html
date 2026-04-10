@@ -1,0 +1,58 @@
+{% load static %}
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>{% block title %}Mobile Store{% endblock %}</title>
+    {% comment %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+    {% endcomment %} {% block extra_css %}{% endblock %}
+  </head>
+  <body>
+    <header>
+      <nav>
+
+        <div>
+          <a href="/">Mobile Store</a> | 
+
+          {% if user.is_authenticated %}
+          <a href="{% url 'profile_detail' %}"> Profile </a>
+          |
+          <a href="{% url 'cart:view_cart' %}">View Cart</a>
+          |
+          <a href="{% url 'orders:order_history' %}">My Orders</a>
+          |
+          <a href="{% url 'catalog:wishlist' %}">My Wishlist</a>
+          |
+          <a href="{% url 'catalog:compare' %}">
+  Compare ({{ request.session.compare_list|length }})
+</a>
+
+          <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit">Logout</button>
+          </form>
+          {% else %}
+          <a href="{% url 'login' %}">Login</a>
+          |
+          <a href="{% url 'signup' %}">Sign Up</a>
+          {% endif %}
+        </div>
+      </nav>
+    </header>
+
+    <hr />
+
+    {% include "partials/messages.html" %}
+
+    <main>{% block content %}{% endblock %}</main>
+
+    <hr />
+
+    <footer>
+      <p>&copy; {% now "Y" %} Mobile Store</p>
+    </footer>
+
+    {% block extra_js %}{% endblock %}
+  </body>
+</html>

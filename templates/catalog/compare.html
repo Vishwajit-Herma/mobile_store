@@ -1,0 +1,144 @@
+{% load custom_filters %}
+{% load static %}
+<h2>Mobile Comparison</h2>
+
+<style>
+  .highlight {
+    background-color: #d4edda;
+    font-weight: bold;
+    border: 2px solid #28a745;
+  }
+
+  table {
+    border-collapse: collapse;
+  }
+
+  th {
+    background-color: #f2f2f2;
+  }
+</style>
+
+<table border="1" cellpadding="10">
+  <tr>
+    <th>Specification</th>
+    {% for mobile in mobiles %}
+    <th>{{ mobile.name }} </th>
+    {% endfor %}
+  </tr>
+
+  <tr>
+    <td>Image</td>
+    {% for mobile in mobiles %}
+    <td style="text-align: center;">
+      {% if mobile.primary_image %}
+        <img src="{{ mobile.primary_image.image.url }}" width="100" />
+      {% else %}
+        <img src="{% static 'images/No_Image_Available.jpg' %}" width="100" height="120"/>
+      {% endif %}
+    </td>
+    {% endfor %}
+  </tr>
+
+  <tr>
+    <td>Brand</td>
+    {% for mobile in mobiles %}
+    <td>{{ mobile.brand.name }}</td>
+    {% endfor %}
+  </tr>
+
+  <tr>
+    <td>Price</td>
+    {% for mobile in mobiles %}
+    <td class="{% if mobile.price == min_price %}highlight{% endif %}">
+      ₹{{ mobile.price }}
+    </td>
+    {% endfor %}
+  </tr>
+
+  <tr>
+    <td>RAM</td>
+    {% for mobile in mobiles %}
+    <td
+      class="{% if mobile.specification.ram.size == max_ram %}highlight{% endif %}"
+    >
+      {{ mobile.specification.ram.size }} GB
+    </td>
+    {% endfor %}
+  </tr>
+
+  <tr>
+    <td>Storage</td>
+    {% for mobile in mobiles %}
+    <td
+      class="{% if mobile.specification.storage.size == max_storage %}highlight{% endif %}"
+    >
+      {{ mobile.specification.storage.size }} GB
+    </td>
+    {% endfor %}
+  </tr>
+
+  <tr>
+    <td>Processor</td>
+    {% for mobile in mobiles %}
+    <td
+      class="{% if processor_rank|get_item:mobile.specification.processor.name == max_processor_score %}highlight{% endif %}"
+    >
+      {{ mobile.specification.processor.name }}
+    </td>
+    {% endfor %}
+  </tr>
+
+  <tr>
+    <td>Display</td>
+    {% for mobile in mobiles %}
+    <td
+      class="{% if mobile.specification.display_size == min_display %}highlight{% endif %}"
+    >
+      {{ mobile.specification.display_size }} inch
+    </td>
+    {% endfor %}
+  </tr>
+
+  <tr>
+    <td>Battery</td>
+    {% for mobile in mobiles %}
+    <td
+      class="{% if mobile.specification.battery_capacity == max_battery %}highlight{% endif %}"
+    >
+      {{ mobile.specification.battery_capacity }} mAh
+    </td>
+    {% endfor %}
+  </tr>
+
+  <tr>
+    <td>Back Camera</td>
+    {% for mobile in mobiles %}
+    <td
+      class="{% if mobile.specification.back_camera_mp == max_back_camera %}highlight{% endif %}"
+    >
+      {{ mobile.specification.back_camera_mp }} MP
+    </td>
+    {% endfor %}
+  </tr>
+  <tr>
+    <td>Front Camera</td>
+    {% for mobile in mobiles %}
+    <td
+      class="{% if mobile.specification.front_camera_mp == max_front_camera %}highlight{% endif %}"
+    >
+      {{ mobile.specification.front_camera_mp }} MP
+    </td>
+    {% endfor %}
+  </tr>
+  <tr>
+    <td>Remove</td>
+    {% for mobile in mobiles %}
+    <td><a href="{% url 'catalog:remove_from_compare' mobile.id %}">Remove</a></td>
+    {% endfor %}
+  </tr>
+</table>
+<a href="{% url 'catalog:clear_compare' %}">
+    Clear All
+</a>
+<br />
+<a href="{% url 'catalog:mobile_list' %}">Back to Home</a>

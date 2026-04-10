@@ -1,0 +1,14 @@
+  <h2>Return Orders</h2>
+  <a href="{% url 'catalog:mobile_list' %}">Back to Home</a>    
+  {% for return_order in return_orders %}
+    <div style="border:1px solid #ccc; padding:10px; margin-bottom:10px;">
+      <h4>Return Order No: #{{ return_order.id }}</h4>
+      <p>Status: {{ return_order.get_status_display }}</p>
+      <p>Order: {{ return_order.order.id }}</p>
+      <p>Reason: {{ return_order.reason }}</p>
+      <a href="{% url 'orders:return_order_detail' return_order.id %}">View Details</a>
+    </div>
+    {% empty %}
+      <p>No return orders yet.</p>
+  {% endfor %}
+

@@ -1,0 +1,42 @@
+{%extends "base.html" %}
+{%block title%}{{ mobile.name }}{%endblock%}
+{%block content %}
+
+<h2>{{ mobile.name }}</h2>
+<p>{{ mobile.brand.name }}</p>
+<p>₹{{ mobile.price }}</p>
+<a href="{% url 'cart:add_to_cart' mobile.id %}"> Add to Cart </a>
+ | 
+ <a href="{% url 'catalog:add_to_wishlist' mobile.id %}">
+   Add to Wishlist
+</a>
+<hr />
+
+<h3>Image Gallery</h3>
+
+<div>
+  {% for image in mobile.images.all %}
+  <img src="{{ image.image.url }}" width="200" />
+  {% endfor %}
+</div>
+
+<hr />
+
+<h3>Specifications</h3>
+
+<ul>
+  <li>RAM: {{ mobile.specification.ram.size }} GB</li>
+  <li>Storage: {{ mobile.specification.storage.size }} GB</li>
+  <li>Processor: {{ mobile.specification.processor.name }}</li>
+  <li>Display: {{ mobile.specification.display_size }} inch</li>
+  <li>Battery: {{ mobile.specification.battery_capacity }} mAh</li>
+  <li>Front Camera: {{ mobile.specification.front_camera_mp }} MP</li>
+  <li>Back Camera: {{ mobile.specification.back_camera_mp }} MP</li>
+  <li>Weight: {{ mobile.specification.weight_grams }} gm</li>
+  <li>Launched Year: {{ mobile.specification.launched_year }}</li>
+
+  {% if mobile.specification.refresh_rate %}
+  <li>Refresh Rate: {{ mobile.specification.refresh_rate }} Hz</li>
+  {% endif %}
+</ul>
+{% endblock %}
