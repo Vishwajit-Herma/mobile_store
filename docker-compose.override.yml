@@ -1,0 +1,21 @@
+services:
+  web:
+    # 1. Override the command to include the --reload flag for Gunicorn
+    command: >
+      bash -c "
+      python manage.py collectstatic --noinput --clear &&
+      python manage.py migrate &&
+      gunicorn config.wsgi:application
+      --bind 0.0.0.0:8000
+      --workers 3
+      --timeout 120
+      --reload   # <--- THE MAGIC RESTART FLAG
+      --log-level info
+      --access-logfile -
+      --error-logfile -"
+
+    # 2. Add the bind mount to sync your local code with the container
+    volumes:
+      - .:/app   # <--- THE MAGIC SYNC FLAG
+      # Notice we don't need to re-list static_volume and media_volume here.
+      # Docker Compose is smart enough to merge them from your main file!

@@ -29,7 +29,7 @@ backup.dump
 #coverage
 .coverage
 
-
+backup.sql
 backup_2026_04_02.dump
 data.json
 media.zip

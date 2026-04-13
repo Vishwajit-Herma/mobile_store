@@ -6,7 +6,7 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 LOG_DIR = BASE_DIR / "logs"
-LOG_DIR.mkdir(exist_ok=True)
+LOG_DIR.mkdir(parents=True,     exist_ok=True)
 
 LOGGING = {
     "version": 1,
@@ -55,7 +55,7 @@ LOGGING = {
             "propagate": False,
         },
         "django.server": {
-            "handlers": ["console"],
+            "handlers": ["console", "file"],
             "level": "WARNING",
             "propagate": False,
         },
@@ -65,17 +65,17 @@ LOGGING = {
             "propagate": False,
         },
         "catalog": {
-            "handlers": ["file"],
+            "handlers": ["console", "file"],
             "level": "INFO",
             "propagate": False,
         },
         "cart": {
-            "handlers": ["file"],
+            "handlers": ["console", "file"],
             "level": "INFO",
             "propagate": False,
         },
         "orders": {
-            "handlers": ["file"],
+            "handlers": ["console", "file"],
             "level": "INFO",
             "propagate": False,
         },
